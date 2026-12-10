@@ -1,0 +1,19 @@
+public class Taula {
+    private Filosof[] comensals;
+    private Forquilla[] forquilles;
+
+    public Taula(int numFilosofs) {
+        comensals = new Filosof[numFilosofs];
+        forquilles = new Forquilla[numFilosofs];
+
+        for (int i = 0; i < numFilosofs; i++) {
+            forquilles[i] = new Forquilla(i);
+            comensals[i] = new Filosof("fil" + i);
+        }
+
+        for (int i = 0; i < numFilosofs; i++) {
+            comensals[i].setForquillaEsquerra(forquilles[i]);
+            comensals[i].setForquillaDreta(forquilles[(i + 1) % numFilosofs]);
+        }
+    }
+}
